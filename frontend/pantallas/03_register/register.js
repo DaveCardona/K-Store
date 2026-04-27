@@ -1,51 +1,134 @@
-/* ══════════════════════════════════════
-   register.js — Lógica de Registro
-══════════════════════════════════════ */
-
 let regRole = null;
 
+/* ───────── INIT ───────── */
+document.addEventListener("DOMContentLoaded", () => {
+    loadTiposDocumento();
+    loadDepartamentos();
+});
+
+/* ───────── TOAST ───────── */
 function toast(msg) {
     const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.add('show');
+    t.textContent = msg;
+    t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 3000);
 }
 
+/* ───────── ROLE SELECTION ───────── */
 function setRegisterRole(role) {
+
     regRole = role;
+
     document.getElementById('register-step-role').style.display = 'none';
     document.getElementById('register-step-form').style.display = '';
+
     document.getElementById('register-subtitle').textContent =
-        role === 'prestador' ? '👷‍♂️ Registro Profesional' : '🏠 Registro Cliente';
-    const catsWrap = document.getElementById('reg-cats-wrap');
-    catsWrap.style.display = role === 'prestador' ? '' : 'none';
+        role === 'prestador' ? '👷 Profesional' : '🏠 Cliente';
+
+    document.getElementById('reg-cats-wrap').style.display =
+        role === 'prestador' ? '' : 'none';
+
+    document.getElementById('cliente-fields').style.display =
+        role === 'cliente' ? '' : 'none';
+
+    document.getElementById('profesional-fields').style.display =
+        role === 'prestador' ? '' : 'none';
 }
 
-function goBackToRoleStep() {
-    document.getElementById('register-step-role').style.display = '';
-    document.getElementById('register-step-form').style.display = 'none';
-    document.getElementById('register-subtitle').textContent = 'Elige cómo vas a usar K-STORE';
+/* ───────── TIPOS DOC ───────── */
+function loadTiposDocumento() {
+    fetch("http://localhost/kstore/backend/api/tipo_documento.php")
+        .then(r => r.json())
+        .then(data => {
+            const sel = document.getElementById("reg-tipo-doc");
+            sel.innerHTML = `<option value="">Seleccione...</option>`;
+
+            data.forEach(d => {
+                sel.innerHTML += `<option value="${d.id_tipo_documento}">${d.nombre}</option>`;
+            });
+        });
 }
 
+/* ───────── DEPARTAMENTOS ───────── */
+function loadDepartamentos() {
+    fetch("http://localhost/kstore/backend/api/departamentos.php")
+        .then(r => r.json())
+        .then(data => {
+            const sel = document.getElementById("reg-depto");
+            sel.innerHTML = `<option value="">Seleccione...</option>`;
+
+            data.forEach(d => {
+                sel.innerHTML += `<option value="${d.id_departamento}">${d.nombre}</option>`;
+            });
+        });
+}
+
+/* ───────── MUNICIPIOS ───────── */
+function loadMunicipios(depId) {
+    fetch(`http://localhost/kstore/backend/api/municipios.php?id_departamento=${depId}`)
+        .then(r => r.json())
+        .then(data => {
+            const sel = document.getElementById("reg-muni");
+            sel.innerHTML = `<option value="">Seleccione...</option>`;
+
+            data.forEach(m => {
+                sel.innerHTML += `<option value="${m.id_municipio}">${m.nombre}</option>`;
+            });
+        });
+}
+
+/* evento depto */
+document.getElementById("reg-depto").addEventListener("change", function () {
+    loadMunicipios(this.value);
+});
+
+/* ───────── REGISTER FINAL ───────── */
 function finishRegister() {
-    const name = document.getElementById('reg-name').value || 'Nuevo Usuario';
-    toast('¡Cuenta creada exitosamente! 🎉');
-    setTimeout(() => {
-        window.location.href = '../04_home/home.html';
-    }, 1200);
-}
 
-function updatePassStrength(val) {
-    const bar   = document.getElementById('pass-strength-fill');
-    const label = document.getElementById('pass-strength-label');
-    if (!bar || !val) return;
-    let s = 0;
-    if (val.length >= 8)          s++;
-    if (/[A-Z]/.test(val))        s++;
-    if (/[0-9]/.test(val))        s++;
-    if (/[^A-Za-z0-9]/.test(val)) s++;
-    const pct    = ['0%','25%','50%','75%','100%'][s];
-    const colors = ['','#EF4444','#F59E0B','#10B981','#7C3AED'];
-    const labels = ['','Contraseña débil','Contraseña regular','Contraseña buena','Contraseña muy segura ✓'];
-    bar.style.width = pct; bar.style.background = colors[s];
-    label.textContent = labels[s] || ''; label.style.color = colors[s] || '#6B7280';
+    const data = {
+        nombres: document.getElementById("reg-nombres").value,
+        apellido1: document.getElementById("reg-apellido1").value,
+        apellido2: document.getElementById("reg-apellido2").value,
+
+        email: document.getElementById("reg-email").value,
+        telefono: document.getElementById("reg-phone").value,
+        password: document.getElementById("reg-pass").value,
+
+        tipo_doc: document.getElementById("reg-tipo-doc").value,
+        documento: document.getElementById("reg-doc").value,
+
+        departamento: document.getElementById("reg-depto").value,
+        municipio: document.getElementById("reg-muni").value,
+
+        direccion: regRole === "cliente"
+            ? document.getElementById("reg-direccion").value
+            : null,
+
+        descripcion: regRole === "prestador"
+            ? document.getElementById("reg-desc").value
+            : null,
+
+        rol: regRole === "cliente" ? 2 : 3
+    };
+
+    fetch("http://localhost/kstore/backend/api/register.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(res => {
+
+        if (res.success) {
+            toast("🎉 Registro exitoso");
+
+            setTimeout(() => {
+                window.location.href = "../02_login/login.html";
+            }, 1200);
+
+        } else {
+            toast("❌ " + res.message);
+        }
+    })
+    .catch(() => toast("❌ Error servidor"));
 }

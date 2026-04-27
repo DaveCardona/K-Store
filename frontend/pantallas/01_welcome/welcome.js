@@ -1,10 +1,5 @@
-/* ══════════════════════════════════════
-   welcome.js — Lógica de Bienvenida
-══════════════════════════════════════ */
+let selectedRoleId = null;
 
-let welcomeRole = null;
-
-/* ─── Toast ─── */
 function toast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -12,20 +7,26 @@ function toast(msg) {
     setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-/* ─── Selección de rol ─── */
 function selectWelcomeRole(role) {
-    welcomeRole = role;
 
-    // Actualiza visual de las tarjetas
+    // 1 = cliente, 2 = profesional (ajusta si quieres)
+    selectedRoleId = (role === 'cliente') ? 2 : 3;
+
+    localStorage.setItem("selectedRole", selectedRoleId);
+
+    // UI selección
     ['cliente', 'prestador'].forEach(r => {
         const card = document.getElementById('role-card-' + r);
         card.classList.toggle('selected', r === role);
     });
 
-    // Habilita el botón de login
+    // activar botón login
     const btn = document.getElementById('welcome-login-btn');
     btn.style.opacity = '1';
-    btn.style.pointerEvents = '';
+    btn.style.pointerEvents = 'auto';
 
-    toast(role === 'cliente' ? '👤 Modo Cliente seleccionado' : '🔧 Modo Trabajador seleccionado');
+    toast(role === 'cliente'
+        ? '👤 Modo Cliente seleccionado'
+        : '🔧 Modo Trabajador seleccionado'
+    );
 }
