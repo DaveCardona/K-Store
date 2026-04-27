@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════
+   search.css — Pantalla de Búsqueda
+══════════════════════════════════════ */
+
+/* ─── Toolbar ─── */
+.search-toolbar {
+    background: white; border-bottom: 1px solid var(--border);
+    padding: 16px 32px; display: flex; align-items: center;
+    gap: 16px; flex-wrap: wrap;
+}
+.search-input-wrap {
+    flex: 1; min-width: 200px;
+    display: flex; align-items: center;
+    background: var(--bg); border: 2px solid transparent;
+    border-radius: 12px; padding: 10px 16px; gap: 10px;
+    transition: all 0.2s;
+}
+.search-input-wrap:focus-within { border-color: var(--purple-light); background: white; }
+.search-input-wrap input {
+    flex: 1; border: none; background: none; font-size: 14px;
+    font-family: 'DM Sans', sans-serif; color: var(--text); outline: none;
+}
+
+/* ─── Filter chips bar ─── */
+.search-filters {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 12px 32px; background: white;
+    border-bottom: 1px solid var(--border);
+}
+.filter-chip {
+    padding: 8px 16px; border-radius: 50px;
+    background: white; border: 2px solid var(--border);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    color: var(--text); white-space: nowrap;
+}
+.filter-chip:hover,
+.filter-chip.active { background: var(--purple); color: white; border-color: var(--purple); }
+
+/* ─── Body (filters + results) ─── */
+.search-sidebar { display: flex; gap: 24px; padding: 24px 32px; }
+.filters-panel  { width: 220px; flex-shrink: 0; }
+.filter-section { margin-bottom: 20px; }
+.filter-section-title {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--text-light); margin-bottom: 10px;
+}
+
+/* ─── Results list ─── */
+.search-results { flex: 1; }
+.search-result-card {
+    background: white; border-radius: 14px; padding: 16px;
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 8px var(--shadow);
+    cursor: pointer; transition: all 0.2s;
+    border: 1.5px solid transparent;
+}
+.search-result-card:hover { border-color: var(--purple-light); transform: translateY(-2px); }
+.search-result-img {
+    width: 64px; height: 64px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+.search-result-info  { flex: 1; }
+.search-result-name  { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.search-result-cat   { font-size: 13px; color: var(--text-light); }
+.search-result-price { font-size: 18px; font-weight: 600; color: var(--purple); }
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+    .search-sidebar { flex-direction: column; padding: 16px; }
+    .filters-panel  { width: 100%; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Bienvenida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- ════════════════════════
+     PANTALLA: BIENVENIDA
+════════════════════════ -->
+<div id="page-welcome" class="page active">
+    <div class="welcome-center">
+        <img class="welcome-logo-wrap" src="../../shared/utils/logo.png" alt="logo">
+        <h1 class="welcome-title">K-STORE</h1>
+        <p class="welcome-sub">Conecta con los mejores profesionales de tu ciudad, cuando los necesites.</p>
+
+        <!-- Tarjetas de rol -->
+        <div class="role-cards">
+            <div class="role-card" id="role-card-cliente" onclick="selectWelcomeRole('cliente')">
+                <div class="role-card-icon">👤</div>
+                <div class="role-card-name">Cliente</div>
+                <div class="role-card-desc">Busco servicios</div>
+            </div>
+            <div class="role-card" id="role-card-prestador" onclick="selectWelcomeRole('prestador')">
+                <div class="role-card-icon">🔧</div>
+                <div class="role-card-name">Trabajador</div>
+                <div class="role-card-desc">Ofrezco servicios</div>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="welcome-btns">
+            <button class="btn btn-white" id="welcome-login-btn"
+                    onclick="window.location.href='../02_login/login.html'"
+                    style="opacity:0.5;pointer-events:none;">
+                Iniciar Sesión
+            </button>
+            <button class="btn btn-gold" onclick="window.location.href='../03_register/register.html'">
+                Crear Cuenta Gratis
+            </button>
+            <button class="btn" style="color:rgba(255,255,255,0.7);background:transparent;font-size:14px;"
+                    onclick="toast('Explorando como invitado...')">
+                Explorar sin cuenta →
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="welcome.js"></script>
+</body>
+</html>

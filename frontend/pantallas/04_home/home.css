@@ -1,0 +1,180 @@
+/* ══════════════════════════════════════
+   home.css — Pantalla de Inicio
+══════════════════════════════════════ */
+
+/* ─── Banner principal ─── */
+.home-banner {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 60%, #9333EA 100%);
+    border-radius: 20px; padding: 36px 40px; margin-bottom: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; overflow: hidden;
+}
+.home-banner::after {
+    content: '🛠️'; font-size: 120px;
+    position: absolute; right: 40px; top: 50%;
+    transform: translateY(-50%); opacity: 0.15; pointer-events: none;
+}
+.home-banner h2 { font-size: 28px; font-weight: 600; color: white; margin-bottom: 8px; }
+.home-banner p  { font-size: 15px; color: rgba(255,255,255,0.8); margin-bottom: 20px; }
+.home-search {
+    display: flex; align-items: center;
+    background: white; border-radius: 14px;
+    padding: 12px 20px; gap: 12px;
+    max-width: 460px; cursor: pointer;
+}
+.home-search input {
+    flex: 1; border: none; background: none; font-size: 15px;
+    font-family: 'DM Sans', sans-serif; color: var(--text);
+    outline: none; cursor: pointer;
+}
+
+/* ─── Category chips ─── */
+.cat-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+.cat-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: white; border: 2px solid var(--border);
+    border-radius: 50px; padding: 9px 18px;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; color: var(--text);
+}
+.cat-chip:hover,
+.cat-chip.active { background: var(--purple); color: white; border-color: var(--purple); }
+
+/* ─── Service cards grid ─── */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.service-card {
+    background: white; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 2px 16px var(--shadow); transition: all 0.3s;
+    cursor: pointer; border: 1.5px solid transparent;
+}
+.service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px var(--shadow-hover); border-color: var(--purple-light); }
+.service-img {
+    width: 100%; height: 160px; position: relative;
+    display: flex; align-items: center; justify-content: center; font-size: 60px;
+}
+.service-badge-top {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,0.95); padding: 4px 12px;
+    border-radius: 20px; font-size: 11px; font-weight: 600; color: var(--purple);
+}
+.fav-btn {
+    position: absolute; top: 12px; left: 12px;
+    width: 30px; height: 30px; background: rgba(255,255,255,0.95);
+    border-radius: 50%; border: none; display: flex;
+    align-items: center; justify-content: center; font-size: 14px;
+    cursor: pointer; transition: all 0.2s;
+}
+.fav-btn:hover { transform: scale(1.15); }
+.service-body         { padding: 16px; }
+.service-header-row   { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.worker-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 14px; flex-shrink: 0;
+}
+.worker-name   { font-size: 14px; font-weight: 600; color: var(--text); }
+.worker-rating { font-size: 12px; color: var(--text-light); }
+.service-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+.service-desc  { font-size: 12px; color: var(--text-light); line-height: 1.5; margin-bottom: 12px; }
+.service-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+.service-price  { font-size: 20px; font-weight: 600; color: var(--purple); }
+.service-price span { font-size: 12px; font-weight: 500; color: var(--text-light); }
+
+/* ─── Detail modal ─── */
+.detail-modal {
+    position: fixed; inset: 0; z-index: 250;
+    display: none; justify-content: flex-end;
+}
+.detail-modal.show { display: flex; }
+.detail-panel {
+    width: 100%; max-width: 480px;
+    background: white; height: 100vh;
+    display: flex; flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.2);
+    animation: slideInRight 0.3s ease;
+    overflow: hidden;
+}
+@keyframes slideInRight {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+.detail-hero {
+    height: 200px; display: flex; align-items: center;
+    justify-content: center; font-size: 80px;
+    position: relative; flex-shrink: 0;
+}
+.detail-close {
+    position: absolute; top: 16px; left: 16px;
+    width: 36px; height: 36px; background: rgba(255,255,255,0.9);
+    border: none; border-radius: 50%; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.heart-btn {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px; background: rgba(255,255,255,0.9);
+    border: none; border-radius: 50%; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.detail-body { flex: 1; overflow-y: auto; padding: 28px 32px 20px; }
+.detail-actions-bar {
+    border-top: 1px solid var(--border); padding: 16px 28px;
+    display: flex; gap: 10px; background: white;
+}
+.detail-section { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.detail-section:last-of-type { border-bottom: none; }
+.detail-section h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; font-family: 'Syne', sans-serif; }
+.detail-title  { font-size: 24px; font-weight: 600; color: var(--text); margin-bottom: 8px; font-family: 'Syne', sans-serif; }
+.detail-price  { font-size: 28px; font-weight: 600; color: var(--purple); margin-bottom: 14px; }
+.detail-price span { font-size: 14px; font-weight: 500; color: var(--text-light); }
+.meta-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg); border-radius: 8px; padding: 5px 12px;
+    font-size: 12px; font-weight: 500; color: var(--text-light);
+    margin-right: 6px; margin-bottom: 6px;
+}
+.check-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; }
+.check-ico   { width: 28px; height: 28px; background: var(--purple-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.review-card   { background: var(--bg); border-radius: 14px; padding: 16px; margin-bottom: 10px; }
+.review-author { font-size: 14px; font-weight: 600; color: var(--text); }
+.review-date   { font-size: 12px; color: var(--text-light); }
+.review-text   { font-size: 13px; color: var(--text-light); line-height: 1.5; margin-top: 8px; }
+
+/* ─── Booking modal ─── */
+.booking-modal {
+    position: fixed; inset: 0; z-index: 280; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(30,27,75,0.6); backdrop-filter: blur(4px);
+}
+.booking-modal.show { display: flex; }
+.booking-panel {
+    background: white; border-radius: 24px; padding: 32px;
+    width: 100%; max-width: 500px; max-height: 90vh;
+    overflow-y: auto; animation: slideUp 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.booking-day {
+    min-width: 56px; padding: 10px 8px;
+    background: var(--bg); border: 2px solid var(--border);
+    border-radius: 14px; text-align: center;
+    cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+}
+.booking-day.selected { background: var(--purple); border-color: var(--purple); color: white; }
+.time-slot {
+    padding: 10px; background: var(--bg);
+    border: 2px solid var(--border); border-radius: 10px;
+    text-align: center; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; color: var(--text);
+}
+.time-slot.selected   { background: var(--purple); border-color: var(--purple); color: white; }
+.time-slot.unavailable{ opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+.time-slot:hover:not(.unavailable):not(.selected) { border-color: var(--purple); color: var(--purple); }
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+    .home-banner { padding: 24px 20px; }
+    .cards-grid  { grid-template-columns: 1fr; }
+}

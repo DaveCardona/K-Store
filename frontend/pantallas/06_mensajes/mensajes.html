@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Mensajes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/shared.css">
+    <link rel="stylesheet" href="mensajes.css">
+</head>
+
+<body>
+    <div id="toast" class="toast"></div>
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon"><img src="../../shared/utils/logo.png" alt="logo"></div>
+
+            <div>
+                <div class="logo-text">K-STORE</div>
+                <div class="logo-tagline">Plataforma profesional</div>
+            </div>
+        </div>
+        <div class="nav-section-label">Principal</div>
+        <div class="nav-item" onclick="nav('home')"><span class="nav-icon">🏠</span> Inicio</div>
+        <div class="nav-item" onclick="nav('search')"><span class="nav-icon">🔍</span> Buscar</div>
+        <div class="nav-item" onclick="nav('publish')"><span class="nav-icon">➕</span> Publicar</div>
+        <div class="nav-item active"><span class="nav-icon">💬</span> Mensajes <span class="nav-badge">2</span></div>
+        <div class="nav-item" onclick="nav('orders')"><span class="nav-icon">📋</span> Mis Pedidos</div>
+        <div class="nav-section-label" style="margin-top:8px;">Cuenta</div>
+        <div class="nav-item" onclick="nav('notifications')"><span class="nav-icon">🔔</span> Notificaciones <span
+                class="nav-badge">3</span></div>
+        <div class="nav-item" onclick="nav('profile')"><span class="nav-icon">👤</span> Perfil</div>
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">MG</div>
+                <div>
+                    <div class="sidebar-user-name">María García</div>
+                    <div class="sidebar-user-role">👤 Cliente</div>
+                </div>
+            </div>
+            <div class="nav-item" style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;"
+                onclick="nav('welcome')"><span class="nav-icon">🚪</span> Cerrar sesión</div>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="topbar">
+            <button class="topbar-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
+            <span class="topbar-title">Mensajes</span>
+            <div class="topbar-actions">
+                <button class="topbar-btn" onclick="nav('notifications')" style="position:relative;">🔔<span
+                        class="topbar-badge">3</span></button>
+                <button class="topbar-btn" onclick="nav('profile')">👤</button>
+            </div>
+        </div>
+
+        <div class="messages-layout">
+            <!-- Lista de chats -->
+            <div class="chat-list-panel">
+                <div class="chat-list-header">
+                    <span style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;">Mensajes</span>
+                    <button class="topbar-btn" onclick="toast('Nueva conversación')">✏️</button>
+                </div>
+                <div id="chat-list-web"></div>
+            </div>
+
+            <!-- Ventana de chat -->
+            <div class="chat-window" id="chat-window">
+                <div
+                    style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;color:var(--text-light);">
+                    <div style="font-size:48px;">💬</div>
+                    <div style="font-size:16px;font-weight:600;font-family:'Syne',sans-serif;">Selecciona una
+                        conversación</div>
+                    <div style="font-size:13px;">Elige un chat de la lista para comenzar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../shared/data.js"></script>
+    <script src="mensajes.js"></script>
+</body>
+
+</html>

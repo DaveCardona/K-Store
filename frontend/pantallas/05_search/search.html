@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Buscar Servicios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/shared.css">
+    <link rel="stylesheet" href="search.css">
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+<div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+<!-- ════ SIDEBAR ════ -->
+<div id="sidebar" class="sidebar">
+    <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"><img src="../../shared/utils/logo.png" alt="logo"></div>
+
+        <div><div class="logo-text">K-STORE</div><div class="logo-tagline">Plataforma profesional</div></div>
+    </div>
+    <div class="nav-section-label">Principal</div>
+    <div class="nav-item"        onclick="nav('home')">           <span class="nav-icon">🏠</span> Inicio</div>
+    <div class="nav-item active" onclick="nav('search')">         <span class="nav-icon">🔍</span> Buscar</div>
+    <div class="nav-item"        onclick="nav('publish')">        <span class="nav-icon">➕</span> Publicar</div>
+    <div class="nav-item"        onclick="nav('messages')">       <span class="nav-icon">💬</span> Mensajes <span class="nav-badge">2</span></div>
+    <div class="nav-item"        onclick="nav('orders')">         <span class="nav-icon">📋</span> Mis Pedidos</div>
+    <div class="nav-section-label" style="margin-top:8px;">Cuenta</div>
+    <div class="nav-item"        onclick="nav('notifications')">  <span class="nav-icon">🔔</span> Notificaciones <span class="nav-badge">3</span></div>
+    <div class="nav-item"        onclick="nav('profile')">        <span class="nav-icon">👤</span> Perfil</div>
+    <div class="sidebar-bottom">
+        <div class="sidebar-user">
+            <div class="sidebar-avatar">MG</div>
+            <div>
+                <div class="sidebar-user-name">María García</div>
+                <div class="sidebar-user-role">👤 Cliente</div>
+            </div>
+        </div>
+        <div class="nav-item" style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;" onclick="nav('welcome')">
+            <span class="nav-icon">🚪</span> Cerrar sesión
+        </div>
+    </div>
+</div>
+
+<!-- ════ MAIN ════ -->
+<div class="main-wrapper">
+    <div class="topbar">
+        <button class="topbar-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
+        <span class="topbar-title">Buscar Servicios</span>
+        <div class="topbar-actions">
+            <button class="topbar-btn" onclick="nav('notifications')" style="position:relative;">🔔<span class="topbar-badge">3</span></button>
+            <button class="topbar-btn" onclick="nav('messages')"      style="position:relative;">💬<span class="topbar-badge">2</span></button>
+            <button class="topbar-btn" onclick="nav('profile')">👤</button>
+        </div>
+    </div>
+
+    <!-- Toolbar de búsqueda -->
+    <div class="search-toolbar">
+        <div class="search-input-wrap">
+            <span style="font-size:18px;color:var(--text-light);">🔍</span>
+            <input id="search-input" type="text" placeholder="Buscar servicios o profesionales..."
+                   oninput="renderSearch(this.value)">
+        </div>
+        <select class="form-input" style="width:200px;height:42px;padding:0 16px;"
+                onchange="sortResults(this.value)">
+            <option value="rating">Mayor calificación</option>
+            <option value="price_asc">Precio: menor a mayor</option>
+            <option value="price_desc">Precio: mayor a menor</option>
+            <option value="reviews">Más reseñas</option>
+        </select>
+    </div>
+
+    <!-- Chips de categoría -->
+    <div class="search-filters" id="search-filter-chips">
+        <div class="filter-chip active" onclick="toggleSearchFilter(this,'todos')">Todos</div>
+        <div class="filter-chip" onclick="toggleSearchFilter(this,'electricista')">⚡ Electricista</div>
+        <div class="filter-chip" onclick="toggleSearchFilter(this,'plomero')">🚰 Plomero</div>
+        <div class="filter-chip" onclick="toggleSearchFilter(this,'carpintero')">🔨 Carpintero</div>
+        <div class="filter-chip" onclick="toggleSearchFilter(this,'pintor')">🎨 Pintor</div>
+        <div class="filter-chip" onclick="toggleSearchFilter(this,'tech')">💻 Tech</div>
+        <div class="filter-chip" onclick="toggleSearchFilter(this,'limpieza')">🧹 Limpieza</div>
+    </div>
+
+    <!-- Contenido: filtros + resultados -->
+    <div class="search-sidebar">
+        <!-- Panel de filtros -->
+        <div class="filters-panel">
+            <div class="filter-section">
+                <div class="filter-section-title">Calificación mínima</div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                    <div class="filter-chip" onclick="setMinRating(this,0)" style="width:fit-content;">Todas</div>
+                    <div class="filter-chip" onclick="setMinRating(this,4)" style="width:fit-content;">⭐ 4+</div>
+                    <div class="filter-chip active" onclick="setMinRating(this,4.5)" style="width:fit-content;">⭐ 4.5+</div>
+                    <div class="filter-chip" onclick="setMinRating(this,5)" style="width:fit-content;">⭐ 5.0</div>
+                </div>
+            </div>
+            <div class="filter-section">
+                <div class="filter-section-title">Verificados</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:14px;color:var(--text);">Solo verificados</span>
+                    <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                </div>
+            </div>
+            <div class="filter-section">
+                <div class="filter-section-title">Disponibilidad</div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                    <div class="filter-chip active" style="width:fit-content;">Disponible hoy</div>
+                    <div class="filter-chip" style="width:fit-content;">Esta semana</div>
+                    <div class="filter-chip" style="width:fit-content;">Cualquier fecha</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div class="search-results" id="search-results"></div>
+    </div>
+</div>
+
+<script src="../../shared/data.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

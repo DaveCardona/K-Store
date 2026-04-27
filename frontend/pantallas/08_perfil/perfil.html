@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Mi Perfil</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/shared.css">
+    <link rel="stylesheet" href="perfil.css">
+</head>
+
+<body>
+    <div id="toast" class="toast"></div>
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon"><img src="../../shared/utils/logo.png" alt="logo"></div>
+
+            <div>
+                <div class="logo-text">K-STORE</div>
+                <div class="logo-tagline">Plataforma profesional</div>
+            </div>
+        </div>
+        <div class="nav-section-label">Principal</div>
+        <div class="nav-item" onclick="nav('home')"><span class="nav-icon">🏠</span> Inicio</div>
+        <div class="nav-item" onclick="nav('search')"><span class="nav-icon">🔍</span> Buscar</div>
+        <div class="nav-item" onclick="nav('publish')"><span class="nav-icon">➕</span> Publicar</div>
+        <div class="nav-item" onclick="nav('messages')"><span class="nav-icon">💬</span> Mensajes <span
+                class="nav-badge">2</span></div>
+        <div class="nav-item" onclick="nav('orders')"><span class="nav-icon">📋</span> Mis Pedidos</div>
+        <div class="nav-section-label" style="margin-top:8px;">Cuenta</div>
+        <div class="nav-item" onclick="nav('notifications')"><span class="nav-icon">🔔</span> Notificaciones <span
+                class="nav-badge">3</span></div>
+        <div class="nav-item active"><span class="nav-icon">👤</span> Perfil</div>
+            <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">MG</div>
+                <div>
+                    <div class="sidebar-user-name">María García</div>
+                    <div class="sidebar-user-role">👤 Cliente</div>
+                </div>
+            </div>
+            <div class="nav-item" style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;" onclick="logout()">
+                <span class="nav-icon">🚪</span> Cerrar sesión</div>
+        </div>
+    </div>
+    <div class="main-wrapper">
+        <div class="topbar">
+            <button class="topbar-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
+            <span class="topbar-title">Mi Perfil</span>
+            <div class="topbar-actions">
+                <button class="topbar-btn" onclick="nav('notifications')" style="position:relative;">🔔<span
+                        class="topbar-badge">3</span></button>
+                <button class="topbar-btn" onclick="nav('messages')" style="position:relative;">💬<span
+                        class="topbar-badge">2</span></button>
+            </div>
+        </div>
+
+        <div class="profile-layout">
+            <!-- Columna izquierda -->
+            <div>
+                <div class="profile-card">
+                    <div class="profile-hero">
+                        <div class="profile-avatar-big" id="profile-avatar-big">MG</div>
+                        <div class="profile-name-big" id="profile-name-big">María García</div>
+                        <div class="profile-type-pill" id="profile-type-pill">👤 Cliente</div>
+                        <div id="profile-role-badge" style="margin-top:8px;"></div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-val">12</div>
+                            <div class="stat-lab">Pedidos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-val">4.8</div>
+                            <div class="stat-lab">Rating</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-val">1 yr</div>
+                            <div class="stat-lab">En la app</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna derecha -->
+            <div>
+                <div class="profile-section">
+                    <div class="section-label">Información</div>
+                    <div class="option-item" onclick="nav('edit-profile')">
+                        <div class="option-left">
+                            <div class="option-icon">✏️</div>
+                            <div class="option-text">Editar Perfil</div>
+                        </div><span class="option-arrow">›</span>
+                    </div>
+                    <div class="option-item" onclick="nav('orders')">
+                        <div class="option-left">
+                            <div class="option-icon">📋</div>
+                            <div class="option-text">Mis Pedidos</div>
+                        </div><span class="option-arrow">›</span>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <div class="section-label">Configuración</div>
+                    <div class="option-item" onclick="nav('billing')">
+                        <div class="option-left">
+                            <div class="option-icon">💳</div>
+                            <div class="option-text">Pagos y Facturación</div>
+                        </div><span class="option-arrow">›</span>
+                    </div>
+                    <div class="option-item" onclick="nav('notifications')">
+                        <div class="option-left">
+                            <div class="option-icon">🔔</div>
+                            <div class="option-text">Notificaciones</div>
+                        </div><span class="option-arrow">›</span>
+                    </div>
+                    <div class="option-item" onclick="nav('settings')">
+                        <div class="option-left">
+                            <div class="option-icon">⚙️</div>
+                            <div class="option-text">Configuración</div>
+                        </div><span class="option-arrow">›</span>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <div class="option-item" style="color:var(--danger);" onclick="logout()">
+                        <div class="option-left">
+                            <div class="option-icon" style="background:#FEE2E2;">🚪</div>
+                            <div class="option-text" style="color:var(--danger);">Cerrar Sesión</div>
+                        </div>
+                        <span class="option-arrow" style="color:var(--danger);">›</span>
+                    </div>
+                    <div class="option-item" style="color:var(--danger);"
+                        onclick="if(confirm('¿Eliminar tu cuenta?')){toast('Proceso iniciado. Recibirás un correo.')}">
+                        <div class="option-left">
+                            <div class="option-icon" style="background:#FEE2E2;">🗑️</div>
+                            <div class="option-text" style="color:var(--danger);">Eliminar Cuenta</div>
+                        </div>
+                        <span class="option-arrow" style="color:var(--danger);">›</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="perfil.js"></script>
+</body>
+
+</html>

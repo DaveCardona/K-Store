@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Iniciar Sesión</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- ════════════════════════
+     PANTALLA: LOGIN
+════════════════════════ -->
+    <div class="auth-overlay show">
+        <div class="auth-panel">
+            <div class="auth-logo"><img src="../../shared/utils/logo-gris.png" alt="logo"></div>
+            <h2 class="auth-title">Bienvenido de vuelta 👋</h2>
+            <p class="auth-sub" id="login-role-label">Ingresa tus datos para continuar</p>
+            <div >
+                <span class="auth-role-badge" id="login-role-badge">👤 Cliente</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label class="form-label">Correo electrónico</label>
+                <input id="login-email" class="form-input" type="email" placeholder="tucorreo@email.com"
+                    value="maria@email.com">
+            </div>
+
+            <!-- Contraseña -->
+            <div class="form-group" style="position:relative;">
+                <label class="form-label">Contraseña</label>
+                <input id="login-pass" class="form-input" type="password" placeholder="••••••••" value="12345678"
+                    style="padding-right:48px;">
+                <button onclick="togglePass()"
+                    style="position:absolute;right:14px;top:38px;background:none;border:none;cursor:pointer;font-size:17px;color:var(--text-light);">
+                    👁
+                </button>
+            </div>
+
+            <!-- Forgot password -->
+            <div style="text-align:right;margin-bottom:18px;margin-top:-6px;">
+                <a href="#" class="link" style="font-size:13px;"
+                    onclick="event.preventDefault();toast('📧 Te enviamos un correo de recuperación')">
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </div>
+
+            <button class="btn btn-purple" style="width:100%;" onclick="loginUser()">Entrar →</button>
+
+            <div class="divider"><span>o</span></div>
+
+            <button class="btn btn-outline" style="width:100%;gap:10px;margin-bottom:12px;"
+                onclick="toast('🔗 Ingresando con Google...')">
+                <span style="font-size:17px;">🌐</span> Continuar con Google
+            </button>
+
+            <p class="auth-link">
+                ¿No tienes cuenta?
+                <a href="../03_register/register.html" class="link">Regístrate gratis</a>
+            </p>
+            <p class="auth-link" style="margin-top:8px;">
+                <a href="../01_welcome/welcome.html" class="link" style="color:var(--text-light);font-weight:400;">←
+                    Volver</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

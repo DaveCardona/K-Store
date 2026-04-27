@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Índice de Pantallas</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #7C3AED;
+            --purple-dark: #5B21B6;
+            --purple-light: #A78BFA;
+            --purple-pale: #EDE9FE;
+            --gold: #F59E0B;
+            --text: #1E1B4B;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+            --bg: #F8F7FF;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 24px;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Syne', sans-serif;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--purple-pale);
+            border: 1.5px solid var(--purple-light);
+            border-radius: 30px;
+            padding: 7px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--purple);
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -1.5px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: var(--text-light);
+            max-width: 540px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .screen-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(124, 58, 237, .08);
+            border: 1.5px solid var(--border);
+            transition: all 0.25s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .screen-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 36px rgba(124, 58, 237, .18);
+            border-color: var(--purple-light);
+        }
+
+        .card-hero {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            position: relative;
+        }
+
+        .card-num {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            background: rgba(255, 255, 255, .85);
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--purple);
+            padding: 3px 8px;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .card-body {
+            padding: 16px 18px 18px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: var(--purple-pale);
+            color: var(--purple);
+        }
+
+        .tag.html {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .tag.css {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .tag.js {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 56px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .footer strong {
+            color: var(--purple);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-light);
+            margin: 32px auto 16px;
+            max-width: 1200px;
+            padding: 0 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        window.location.href = "pantallas/01_welcome/welcome.html";
+    </script>
+
+</body>
+
+</html>

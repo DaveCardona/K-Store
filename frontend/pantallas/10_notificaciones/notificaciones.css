@@ -1,0 +1,32 @@
+/* ══════════════════════════════════════
+   notificaciones.css — Notificaciones
+══════════════════════════════════════ */
+
+.notif-item {
+    display: flex; gap: 14px; padding: 16px;
+    background: white; border-radius: 14px; margin-bottom: 10px;
+    box-shadow: 0 2px 8px var(--shadow);
+    border-left: 4px solid transparent;
+    transition: transform 0.2s, opacity 0.3s;
+    align-items: flex-start;
+}
+.notif-item:hover     { transform: translateX(3px); }
+.notif-item.unread    { border-left-color: var(--purple); background: #FAFAFF; }
+.notif-item.dismissed { opacity: 0; transform: translateX(30px); pointer-events: none; }
+
+.notif-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+}
+.notif-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.notif-msg   { font-size: 13px; color: var(--text-light); line-height: 1.4; }
+.notif-time  { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+.notif-dismiss {
+    margin-left: auto; flex-shrink: 0;
+    background: none; border: none; cursor: pointer;
+    color: var(--text-light); font-size: 18px; padding: 0 4px;
+    transition: color 0.2s;
+}
+.notif-dismiss:hover { color: var(--danger); }

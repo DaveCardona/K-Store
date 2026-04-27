@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Editar Perfil</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/shared.css">
+    <link rel="stylesheet" href="editar_perfil.css">
+</head>
+
+<body>
+    <div id="toast" class="toast"></div>
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon"><img src="../../shared/utils/logo.png" alt="logo"></div>
+            <div>
+                <div class="logo-text">K-STORE</div>
+                <div class="logo-tagline">Plataforma profesional</div>
+            </div>
+        </div>
+        <div class="nav-section-label">Principal</div>
+        <div class="nav-item" onclick="nav('home')"><span class="nav-icon">🏠</span> Inicio</div>
+        <div class="nav-item" onclick="nav('search')"><span class="nav-icon">🔍</span> Buscar</div>
+        <div class="nav-item" onclick="nav('publish')"><span class="nav-icon">➕</span> Publicar</div>
+        <div class="nav-item" onclick="nav('messages')"><span class="nav-icon">💬</span> Mensajes <span
+                class="nav-badge">2</span></div>
+        <div class="nav-item" onclick="nav('orders')"><span class="nav-icon">📋</span> Mis Pedidos</div>
+        <div class="nav-section-label" style="margin-top:8px;">Cuenta</div>
+        <div class="nav-item" onclick="nav('notifications')"><span class="nav-icon">🔔</span> Notificaciones <span
+                class="nav-badge">3</span></div>
+        <div class="nav-item active"><span class="nav-icon">👤</span> Perfil</div>
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">MG</div>
+                <div>
+                    <div class="sidebar-user-name">María García</div>
+                    <div class="sidebar-user-role">👤 Cliente</div>
+                </div>
+            </div>
+            <div class="nav-item" style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;"
+                onclick="nav('welcome')"><span class="nav-icon">🚪</span> Cerrar sesión</div>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="topbar">
+            <button class="topbar-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
+            <button class="topbar-btn" onclick="nav('profile')" style="margin-right:4px;">←</button>
+            <span class="topbar-title">Editar Perfil</span>
+            <div class="topbar-actions">
+                <button class="topbar-btn" onclick="nav('notifications')" style="position:relative;">🔔<span
+                        class="topbar-badge">3</span></button>
+            </div>
+        </div>
+
+        <div class="page-content" style="max-width:600px;">
+            <div style="background:white;border-radius:20px;padding:28px;box-shadow:0 2px 12px var(--shadow);">
+
+                <!-- Avatar -->
+                <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px;">
+                    <div class="edit-avatar-preview" id="edit-avatar-preview">MG</div>
+                    <div>
+                        <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Foto de perfil</div>
+                        <button class="btn btn-ghost btn-sm"
+                            onclick="toast('Selecciona una foto de tu dispositivo')">Cambiar foto</button>
+                    </div>
+                </div>
+
+                <!-- Campos -->
+                <div class="form-group">
+                    <label class="form-label">Nombre Completo</label>
+                    <input id="ep-name" class="form-input" type="text" value="María García">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input class="form-input" type="email" value="maria@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input class="form-input" type="tel" value="+57 300 123 4567">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ciudad</label>
+                    <input class="form-input" type="text" value="Bogotá, Colombia">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descripción / Bio</label>
+                    <textarea class="form-input" rows="3" placeholder="Cuéntanos sobre ti..."></textarea>
+                </div>
+
+                <!-- Contraseña -->
+                <div style="border-top:1px solid var(--border);padding-top:20px;margin-top:8px;">
+                    <div
+                        style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text-light);margin-bottom:14px;">
+                        Seguridad</div>
+                    <div class="form-group" style="position:relative;">
+                        <label class="form-label">Nueva Contraseña</label>
+                        <input id="new-pass" class="form-input" type="password" placeholder="Mínimo 8 caracteres"
+                            oninput="updatePassStrength(this.value)" style="padding-right:48px;">
+                        <button onclick="toggleNewPass()"
+                            style="position:absolute;right:14px;top:38px;background:none;border:none;cursor:pointer;font-size:17px;color:var(--text-light);">👁</button>
+                    </div>
+                    <div class="pass-strength-bar">
+                        <div id="pass-strength-fill" class="pass-strength-fill"></div>
+                    </div>
+                    <div id="pass-strength-label"
+                        style="font-size:12px;color:var(--text-light);margin-top:5px;margin-bottom:14px;">Ingresa una
+                        nueva contraseña</div>
+                </div>
+
+                <button class="btn btn-purple" style="width:100%;" onclick="saveProfile()">Guardar Cambios ✓</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="editar_perfil.js"></script>
+</body>
+
+</html>

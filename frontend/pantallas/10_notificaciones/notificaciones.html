@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Notificaciones</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/shared.css">
+    <link rel="stylesheet" href="notificaciones.css">
+</head>
+
+<body>
+    <div id="toast" class="toast"></div>
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon"><img src="../../shared/utils/logo.png" alt="logo"></div>
+            <div>
+                <div class="logo-text">K-STORE</div>
+                <div class="logo-tagline">Plataforma profesional</div>
+            </div>
+        </div>
+        <div class="nav-section-label">Principal</div>
+        <div class="nav-item" onclick="nav('home')"><span class="nav-icon">🏠</span> Inicio</div>
+        <div class="nav-item" onclick="nav('search')"><span class="nav-icon">🔍</span> Buscar</div>
+        <div class="nav-item" onclick="nav('publish')"><span class="nav-icon">➕</span> Publicar</div>
+        <div class="nav-item" onclick="nav('messages')"><span class="nav-icon">💬</span> Mensajes <span
+                class="nav-badge">2</span></div>
+        <div class="nav-item" onclick="nav('orders')"><span class="nav-icon">📋</span> Mis Pedidos</div>
+        <div class="nav-section-label" style="margin-top:8px;">Cuenta</div>
+        <div class="nav-item active"><span class="nav-icon">🔔</span> Notificaciones</div>
+        <div class="nav-item" onclick="nav('profile')"><span class="nav-icon">👤</span> Perfil</div>
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">MG</div>
+                <div>
+                    <div class="sidebar-user-name">María García</div>
+                    <div class="sidebar-user-role">👤 Cliente</div>
+                </div>
+            </div>
+            <div class="nav-item" style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;"
+                onclick="nav('welcome')"><span class="nav-icon">🚪</span> Cerrar sesión</div>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="topbar">
+            <button class="topbar-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
+            <span class="topbar-title">Notificaciones</span>
+            <div class="topbar-actions">
+                <button class="topbar-btn" onclick="nav('profile')">👤</button>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="section-header" style="margin-bottom:20px;">
+                <span class="section-title-txt">Notificaciones</span>
+                <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Marcar todas como leídas</button>
+            </div>
+
+            <!-- Notificaciones no leídas -->
+            <div class="notif-item unread" id="notif-1">
+                <div class="notif-icon" style="background:var(--purple-pale);">⭐</div>
+                <div>
+                    <div class="notif-title">Nueva reseña recibida</div>
+                    <div class="notif-msg">Carlos López dejó una reseña de 5 estrellas en tu servicio de instalación
+                        eléctrica</div>
+                    <div class="notif-time">Hace 5 minutos</div>
+                </div>
+                <button class="notif-dismiss" onclick="dismissNotif('notif-1')">×</button>
+            </div>
+
+            <div class="notif-item unread" id="notif-2">
+                <div class="notif-icon" style="background:#DBEAFE;">📅</div>
+                <div>
+                    <div class="notif-title">Reserva confirmada</div>
+                    <div class="notif-msg">Tu reserva con Plomero Miguel para el 5 de marzo a las 10:00 AM fue
+                        confirmada</div>
+                    <div class="notif-time">Hace 1 hora</div>
+                </div>
+                <button class="notif-dismiss" onclick="dismissNotif('notif-2')">×</button>
+            </div>
+
+            <div class="notif-item unread" id="notif-3">
+                <div class="notif-icon" style="background:#D1FAE5;">💰</div>
+                <div>
+                    <div class="notif-title">Pago recibido</div>
+                    <div class="notif-msg">Recibiste un pago de $150 USD por el servicio de electricidad</div>
+                    <div class="notif-time">Hace 2 horas</div>
+                </div>
+                <button class="notif-dismiss" onclick="dismissNotif('notif-3')">×</button>
+            </div>
+
+            <!-- Notificaciones leídas -->
+            <div class="notif-item" id="notif-4">
+                <div class="notif-icon" style="background:#FEE2E2;">🔔</div>
+                <div>
+                    <div class="notif-title">Recordatorio de cita</div>
+                    <div class="notif-msg">Tienes una cita mañana a las 9:00 AM con Carpintero Pedro</div>
+                    <div class="notif-time">Ayer, 3:00 PM</div>
+                </div>
+                <button class="notif-dismiss" onclick="dismissNotif('notif-4')">×</button>
+            </div>
+
+            <div class="notif-item" id="notif-5">
+                <div class="notif-icon" style="background:var(--bg2);">🎉</div>
+                <div>
+                    <div class="notif-title">¡Bienvenido a K-STORE!</div>
+                    <div class="notif-msg">Completa tu perfil para obtener más visibilidad y empezar a recibir
+                        solicitudes</div>
+                    <div class="notif-time">Hace 2 días</div>
+                </div>
+                <button class="notif-dismiss" onclick="dismissNotif('notif-5')">×</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="notificaciones.js"></script>
+</body>
+
+</html>

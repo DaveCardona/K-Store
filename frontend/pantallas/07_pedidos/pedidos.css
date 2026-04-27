@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════
+   pedidos.css — Pantalla de Pedidos
+══════════════════════════════════════ */
+
+.order-card {
+    background: white; border-radius: 16px; padding: 20px;
+    margin-bottom: 14px; box-shadow: 0 2px 10px var(--shadow);
+    transition: transform 0.2s;
+}
+.order-card:hover { transform: translateY(-2px); }
+.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.order-status { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.status-pending   { background: #FEF3C7; color: #B45309; }
+.status-confirmed { background: #DBEAFE; color: #1D4ED8; }
+.status-completed { background: #D1FAE5; color: #065F46; }
+.status-cancelled { background: #FEE2E2; color: #991B1B; }
+.order-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; font-size: 13px; color: var(--text-light);
+    border-bottom: 1px solid var(--bg);
+}
+.order-row:last-of-type { border-bottom: none; }

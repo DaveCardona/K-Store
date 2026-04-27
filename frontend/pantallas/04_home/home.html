@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-STORE — Inicio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/shared.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+    <div id="toast" class="toast"></div>
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+    <!-- ════ SIDEBAR ════ -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon"><img src="../../shared/utils/logo.png" alt="logo"></div>
+            <div>
+                <div class="logo-text">K-STORE</div>
+                <div class="logo-tagline">Plataforma profesional</div>
+            </div>
+        </div>
+        <div class="nav-section-label">Principal</div>
+        <div class="nav-item active" id="nav-home" onclick="goToPage('home')"> <span class="nav-icon">🏠</span> Inicio
+        </div>
+        <div class="nav-item" id="nav-search" onclick="goToPage('search')"> <span class="nav-icon">🔍</span> Buscar
+        </div>
+        <div class="nav-item" id="nav-publish" onclick="goToPage('publish')"> <span class="nav-icon">➕</span> Publicar
+        </div>
+        <div class="nav-item" id="nav-messages" onclick="goToPage('messages')"> <span class="nav-icon">💬</span>
+            Mensajes <span class="nav-badge">2</span></div>
+        <div class="nav-item" id="nav-orders" onclick="goToPage('orders')"> <span class="nav-icon">📋</span> Mis Pedidos
+        </div>
+        <div class="nav-section-label" style="margin-top:8px;">Cuenta</div>
+        <div class="nav-item" id="nav-notifications" onclick="goToPage('notifications')"> <span
+                class="nav-icon">🔔</span> Notificaciones <span class="nav-badge">3</span></div>
+        <div class="nav-item" id="nav-profile" onclick="goToPage('profile')"> <span class="nav-icon">👤</span> Perfil
+        </div>
+        <div class="sidebar-bottom">
+            <div class="sidebar-user" onclick="goToPage('profile')">
+                <div class="sidebar-avatar" id="sidebar-avatar">MG</div>
+                <div>
+                    <div class="sidebar-user-name" id="sidebar-name">María García</div>
+                    <div class="sidebar-user-role" id="sidebar-role">👤 Cliente</div>
+                </div>
+            </div>
+            <div class="nav-item" style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;" onclick="logout()">
+                <span class="nav-icon">🚪</span> Cerrar sesión
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ MAIN ════ -->
+    <div id="main-wrapper" class="main-wrapper">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <button class="topbar-btn mobile-menu-btn" onclick="openSidebar()">☰</button>
+            <span class="topbar-title" id="topbar-title">Inicio</span>
+            <div class="topbar-actions">
+                <button class="topbar-btn" onclick="goToPage('notifications')" style="position:relative;">🔔<span
+                        class="topbar-badge">3</span></button>
+                <button class="topbar-btn" onclick="goToPage('messages')" style="position:relative;">💬<span
+                        class="topbar-badge">2</span></button>
+                <button class="topbar-btn" onclick="goToPage('profile')">👤</button>
+            </div>
+        </div>
+
+        <!-- ══ PAGE: HOME ══ -->
+        <div id="page-home" class="page active" style="flex:1;overflow-y:auto;">
+            <div class="page-content">
+                <!-- Banner -->
+                <div class="home-banner">
+                    <div>
+                        <h2>¡Hola, <span id="home-username">María</span>! 👋</h2>
+                        <p>¿Qué servicio necesitas hoy?</p>
+                        <div class="home-search" onclick="goToPage('search')">
+                            <span style="font-size:18px;color:var(--text-light);">🔍</span>
+                            <input type="text" placeholder="Buscar servicios o profesionales..." readonly>
+                            <button class="btn btn-purple btn-sm">Buscar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categorías -->
+                <div class="section-header">
+                    <span class="section-title-txt">Categorías populares</span>
+                </div>
+                <div class="cat-chips" id="home-cats">
+                    <div class="cat-chip active" onclick="setCat(this,'todos')">🔥 Todos</div>
+                    <div class="cat-chip" onclick="setCat(this,'electricista')">⚡ Electricista</div>
+                    <div class="cat-chip" onclick="setCat(this,'plomero')">🚰 Plomero</div>
+                    <div class="cat-chip" onclick="setCat(this,'carpintero')">🔨 Carpintero</div>
+                    <div class="cat-chip" onclick="setCat(this,'pintor')">🎨 Pintor</div>
+                    <div class="cat-chip" onclick="setCat(this,'tech')">💻 Tech</div>
+                    <div class="cat-chip" onclick="setCat(this,'limpieza')">🧹 Limpieza</div>
+                    <div class="cat-chip" onclick="setCat(this,'jardin')">🌿 Jardín</div>
+                </div>
+
+                <!-- Servicios destacados -->
+                <div class="section-header">
+                    <span class="section-title-txt">Servicios destacados</span>
+                    <a class="section-link" onclick="goToPage('search')">Ver todos →</a>
+                </div>
+                <div class="cards-grid" id="home-cards"></div>
+            </div>
+        </div>
+
+        <!-- ══ PAGE: SEARCH (stub) ══ -->
+        <div id="page-search" class="page" style="flex:1;overflow-y:auto;align-items:center;justify-content:center;">
+            <div style="text-align:center;color:var(--text-light);padding:60px;">
+                <div style="font-size:48px;margin-bottom:12px;">🔍</div>
+                <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">Buscar Servicios</div>
+                <div style="margin-top:10px;">Ver pantalla <strong>05_search</strong></div>
+            </div>
+        </div>
+        <div id="page-messages" class="page" style="flex:1;align-items:center;justify-content:center;">
+            <div style="text-align:center;color:var(--text-light);padding:60px;">
+                <div style="font-size:48px;">💬</div>
+                <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">Ver pantalla 06_mensajes
+                </div>
+            </div>
+        </div>
+        <div id="page-orders" class="page" style="flex:1;align-items:center;justify-content:center;">
+            <div style="text-align:center;color:var(--text-light);padding:60px;">
+                <div style="font-size:48px;">📋</div>
+                <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">Ver pantalla 07_pedidos</div>
+            </div>
+        </div>
+        <div id="page-notifications" class="page" style="flex:1;align-items:center;justify-content:center;">
+            <div style="text-align:center;color:var(--text-light);padding:60px;">
+                <div style="font-size:48px;">🔔</div>
+                <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">Ver pantalla
+                    10_notificaciones</div>
+            </div>
+        </div>
+        <div id="page-profile" class="page" style="flex:1;align-items:center;justify-content:center;">
+            <div style="text-align:center;color:var(--text-light);padding:60px;">
+                <div style="font-size:48px;">👤</div>
+                <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">Ver pantalla 08_perfil</div>
+            </div>
+        </div>
+        <div id="page-publish" class="page" style="flex:1;align-items:center;justify-content:center;">
+            <div style="text-align:center;color:var(--text-light);padding:60px;">
+                <div style="font-size:48px;">➕</div>
+                <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">Ver pantalla 11_publicar
+                </div>
+            </div>
+        </div>
+        <div id="page-settings" class="page" style="flex:1;align-items:center;justify-content:center;">
+            <div style="text-align:center;color:var(--text-light);padding:60px;">
+                <div style="font-size:48px;">⚙️</div>
+                <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">Ver pantalla 12_configuracion
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /main-wrapper -->
+
+    <!-- ════ MODALS (Detail & Booking) ════ -->
+    <div id="overlay-detail" class="overlay" onclick="closeDetail()"></div>
+    <div id="detail-modal" class="detail-modal">
+        <div class="detail-panel" id="detail-panel">
+            <div class="detail-hero" id="detail-hero">
+                <span id="detail-hero-icon">⚡</span>
+                <button class="detail-close" onclick="closeDetail()">✕</button>
+                <button class="heart-btn" id="detail-heart" onclick="toggleDetailFav()">🤍</button>
+            </div>
+            <div class="detail-body">
+                <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+                    <div class="worker-avatar" id="detail-avatar" style="width:56px;height:56px;font-size:20px;">JR
+                    </div>
+                    <div>
+                        <div style="font-size:17px;font-weight:700;" id="detail-worker">Juan Rodríguez</div>
+                        <div style="font-size:13px;color:var(--text-light);"><span id="detail-stars">⭐⭐⭐⭐⭐</span> <span
+                                id="detail-rating-txt">4.9 (127 reseñas)</span></div>
+                    </div>
+                    <span
+                        style="margin-left:auto;background:var(--success);color:white;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;">✓
+                        Verificado</span>
+                </div>
+                <h1 class="detail-title" id="detail-title">Instalación Eléctrica</h1>
+                <div class="detail-price" id="detail-price">$50 <span>/hora</span></div>
+                <div id="detail-meta" style="margin-bottom:20px;">
+                    <span class="meta-tag">📍 Bogotá</span>
+                    <span class="meta-tag">⚡ Electricista</span>
+                    <span class="meta-tag">🕒 Disponible hoy</span>
+                </div>
+                <div class="detail-section">
+                    <h3>Descripción del Servicio</h3>
+                    <p style="font-size:14px;color:var(--text-light);line-height:1.6;" id="detail-desc">Electricista
+                        certificado con más de 10 años de experiencia.</p>
+                </div>
+                <div class="detail-section">
+                    <h3>¿Qué incluye?</h3>
+                    <div class="check-item">
+                        <div class="check-ico">🔍</div><span>Diagnóstico y cotización gratuita</span>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-ico">🛡️</div><span>Garantía de 1 año en trabajos</span>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-ico">⚡</div><span>Atención para emergencias 24/7</span>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-ico">📄</div><span>Certificación de trabajos realizados</span>
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h3>Reseñas</h3>
+                    <div class="review-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                            <div>
+                                <div class="review-author">María González</div>
+                                <div style="color:var(--gold);font-size:12px;">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <div class="review-date">Hace 2 días</div>
+                        </div>
+                        <p class="review-text">Excelente servicio! Llegó puntual y trabajó de manera muy profesional.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-actions-bar">
+                <button class="btn btn-ghost" onclick="toast('Abriendo chat...')">💬 Chat</button>
+                <button class="btn btn-gold" style="padding:11px 14px;" onclick="openBooking()">📅</button>
+                <button class="btn btn-purple" style="flex:1;" onclick="openBooking()">Contratar / Agendar →</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="booking-modal" class="booking-modal">
+        <div class="booking-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+                <h2 style="font-family:'Syne',sans-serif;font-size:22px;">📅 Agendar Servicio</h2>
+                <button onclick="closeBooking()"
+                    style="background:none;border:none;font-size:24px;cursor:pointer;color:var(--text-light);">×</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Selecciona fecha</label>
+                <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;">
+                    <div class="booking-day selected" onclick="selectDay(this)">
+                        <div style="font-size:17px;font-weight:800;">3</div>
+                        <div style="font-size:11px;font-weight:600;opacity:.8;">Mar</div>
+                    </div>
+                    <div class="booking-day" onclick="selectDay(this)">
+                        <div style="font-size:17px;font-weight:800;">4</div>
+                        <div style="font-size:11px;font-weight:600;opacity:.8;">Mar</div>
+                    </div>
+                    <div class="booking-day" onclick="selectDay(this)">
+                        <div style="font-size:17px;font-weight:800;">5</div>
+                        <div style="font-size:11px;font-weight:600;opacity:.8;">Mar</div>
+                    </div>
+                    <div class="booking-day" onclick="selectDay(this)">
+                        <div style="font-size:17px;font-weight:800;">6</div>
+                        <div style="font-size:11px;font-weight:600;opacity:.8;">Mar</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Selecciona hora</label>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+                    <div class="time-slot selected" onclick="selectTime(this)">8:00 AM</div>
+                    <div class="time-slot" onclick="selectTime(this)">9:00 AM</div>
+                    <div class="time-slot unavailable">10:00 AM</div>
+                    <div class="time-slot" onclick="selectTime(this)">11:00 AM</div>
+                    <div class="time-slot" onclick="selectTime(this)">12:00 PM</div>
+                    <div class="time-slot unavailable">1:00 PM</div>
+                    <div class="time-slot" onclick="selectTime(this)">2:00 PM</div>
+                    <div class="time-slot" onclick="selectTime(this)">3:00 PM</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Dirección del servicio</label>
+                <input class="form-input" type="text" placeholder="Calle 123 # 45-67, Bogotá">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Descripción / Notas</label>
+                <textarea class="form-input" rows="3" placeholder="Describe qué necesitas..."></textarea>
+            </div>
+            <button class="btn btn-purple" style="width:100%;margin-top:8px;"
+                onclick="toast('✅ ¡Reserva confirmada! Recibirás una notificación.');closeBooking()">
+                Confirmar Reserva →
+            </button>
+        </div>
+    </div>
+
+    <script src="../../shared/data.js"></script>
+    <script src="home.js"></script>
+</body>
+
+</html>
